@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./App.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
@@ -53,7 +53,7 @@ function App() {
       } else {
         setMessage(data.message || "Registration failed");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -78,11 +78,11 @@ function App() {
         localStorage.setItem("user", JSON.stringify(data.user));
 
         setMessage("Login successful");
-        setPage("dashboard");
+        openDashboard();
       } else {
         setMessage(data.message || "Login failed");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -105,7 +105,7 @@ function App() {
       } else {
         setMessage(data.message || "Failed to load dashboard");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -128,7 +128,7 @@ function App() {
       } else {
         setMessage(data.message || "Failed to load monitors");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -166,7 +166,7 @@ function App() {
       } else {
         setMessage(data.message || "Failed to add monitor");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -193,7 +193,7 @@ function App() {
       } else {
         setMessage(data.message || "Failed to check monitor");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -220,7 +220,7 @@ function App() {
       } else {
         setMessage(data.message || "Failed to delete monitor");
       }
-    } catch (error) {
+    } catch {
       setMessage("Backend not connected");
     }
   };
@@ -230,11 +230,10 @@ function App() {
     fetchMonitors();
   };
 
-  useEffect(() => {
-    if (page === "dashboard") {
-      refreshDashboard();
-    }
-  }, [page]);
+  const openDashboard = () => {
+    setPage("dashboard");
+    refreshDashboard();
+  };
 
   return (
     <div className="app">
@@ -244,7 +243,7 @@ function App() {
        <div>
   {localStorage.getItem("token") ? (
     <>
-      <button className="nav-btn" onClick={() => setPage("dashboard")}>
+      <button className="nav-btn" onClick={openDashboard}>
         Dashboard
       </button>
 
@@ -431,7 +430,7 @@ function App() {
 
         <button
           className="sidebar-link active"
-          onClick={() => setPage("dashboard")}
+          onClick={openDashboard}
         >
           <span>▦</span>
           Dashboard
