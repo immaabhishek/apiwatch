@@ -1,4 +1,3 @@
-
 name: APIWatch CI
 
 on:
@@ -70,3 +69,18 @@ jobs:
 
       - name: Build Frontend
         run: npm run build
+
+
+  docker-build:
+    name: Build Docker Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Build Backend Image
+        run: docker build -t apiwatch-backend ./backend
+
+      - name: Build Frontend Image
+        run: docker build --build-arg VITE_API_URL=http://localhost:5000 -t apiwatch-frontend ./frontend
